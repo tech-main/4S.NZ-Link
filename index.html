@@ -2,57 +2,38 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>跳转中…</title>
+  <title>Redirecting…</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    html,body {height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto;}
-    .wrap {display:flex;align-items:center;justify-content:center;height:100%;text-align:center}
-    .box {max-width:640px;padding:24px}
-    .slug {font-weight:600}
-    a {color:#1463ff;text-decoration:none}
-    a:hover {text-decoration:underline}
-  </style>
+  <script>
+    // 路径映射：slug => 目标URL
+    const redirects = {
+      "": "https://docs.asoe.cn",
+      "esa": "https://tianchi.aliyun.com/specials/promotion/freetier/esa?taskCode=25254&recordId=c8c6bb213e709d172a27bf155043523c",
+      "abc": "https://abc.example.com/page",
+      "docs": "https://docs.example.com/"
+      // 在这里继续添加： "slug": "https://目标地址"
+    };
+
+    // 读取 slug（去掉开头/结尾的斜杠）
+    const path = location.pathname.replace(/^\/|\/$/g, "");
+    const slug = path.split("/")[0]; // 只取第一个段，例如 a/b/c 取 a
+
+    // 可选：将 query/hash 透传到目标
+    const suffix = location.search + location.hash;
+
+    // 执行跳转
+    const target = redirects[slug];
+    if (target) {
+      location.replace(target + suffix);
+    } else {
+      // 未配置时直接跳到主站或返回404
+      location.replace("https://your-main-site.com");
+    }
+  </script>
 </head>
-<body>
-<div class="wrap"><div class="box">
-  <div id="status">正在处理跳转…</div>
-  <div id="hint" style="margin-top:12px;"></div>
-</div></div>
-
-<script>
-  // 路径映射：slug => 目标URL
-  const redirects = {
-    "": "https://docs.asoe.cn",
-    "esa": "https://tianchi.aliyun.com/specials/promotion/freetier/esa?taskCode=25254&recordId=c8c6bb213e709d172a27bf155043523c",
-    "abc": "https://abc.example.com/page",
-    "docs": "https://docs.example.com/",
-    // 在这里继续添加： "slug": "https://目标地址"
-  };
-
-  // 读取 slug（去掉开头/结尾的斜杠）
-  const path = location.pathname.replace(/^\/|\/$/g, "");
-  const slug = path.split("/")[0]; // 只取第一个段，例如 a/b/c 取 a
-
-  // 可选：将 query/hash 透传到目标
-  const suffix = location.search + location.hash;
-
-  // 执行跳转
-  const target = redirects[slug];
-  const $status = document.getElementById("status");
-  const $hint = document.getElementById("hint");
-
-  if (target) {
-    // 使用 replace 不保留当前历史记录
-    location.replace(target + suffix);
-  } else {
-    // 未配置时的提示页（防止白屏）
-    $status.innerHTML = `未找到跳转目标：<span class="slug">/${slug}</span>`;
-    $hint.innerHTML = `请检查拼写，或返回 <a href="/">首页</a>。`;
-    document.title = "未配置的跳转";
-  }
-</script>
-</body>
+<body></body>
 </html>
+
 
 
 
